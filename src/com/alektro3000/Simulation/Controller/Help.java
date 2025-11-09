@@ -8,7 +8,11 @@ public class Help implements Command {
 
     @Override
     public void invoke(List<Action> actions, String calledName, Controller controller) {
-        System.out.println("Help me please");
+        System.out.println("""
+            Commands:
+            exit: to end entering commands,
+            add: add entity,
+            """);
 
     }
 }

@@ -6,11 +6,9 @@ import com.alektro3000.Simulation.Entity.Entity;
 import com.alektro3000.Simulation.Injector.Injector;
 import com.alektro3000.Simulation.Map.EntityWithPosition;
 
-import java.awt.geom.Point2D;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
 
 public class AddEntity implements Command {
 
@@ -26,7 +24,7 @@ public class AddEntity implements Command {
                 System.out.println("Pos:");
                 Entities.add(new EntityWithPosition((Entity) entity, Command.parsePoint(scanner.nextLine())));
             }
-            catch (ClassNotFoundException | NoSuchMethodException | IllegalAccessException e) {
+            catch (ClassNotFoundException | NoSuchMethodException | IllegalAccessException | IllegalArgumentException e) {
                 System.out.println("Error: " + e.getMessage());
             } catch (InvocationTargetException | InstantiationException e) {
                 throw new RuntimeException(e);

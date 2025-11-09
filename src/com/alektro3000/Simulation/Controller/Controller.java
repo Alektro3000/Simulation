@@ -16,16 +16,20 @@ public class Controller {
 
     public void alterActions(List<Action> actions) {
         System.out.println("Enter command to alter map:");
+        System.out.print("> ");
+        do{
 
-        var commandId = scanner.nextLine();
-        if ("exit".equals(commandId)) {
-            return;
-        }
-        if (commands.containsKey(commandId)) {
-            commands.get(commandId).invoke(actions, commandId, this);
-        } else {
-            defaultCommand.invoke(actions, commandId, this);
-        }
+            var commandId = scanner.nextLine();
+            if ("exit".equals(commandId)) {
+                return;
+            }
+            if (commands.containsKey(commandId)) {
+                commands.get(commandId).invoke(actions, commandId, this);
+            } else {
+                defaultCommand.invoke(actions, commandId, this);
+            }
+            System.out.print("> ");
+        } while (true);
 
     }
 }
